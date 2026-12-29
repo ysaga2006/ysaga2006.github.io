@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, isoDate, url } from '../site';
+
+interface Props {
+  posts: CollectionEntry<'posts'>[];
+}
+
+const { posts } = Astro.props;
+---
+
+{
+  posts.length === 0 ? (
+    <p class="empty">まだ記事がありません。</p>
+  ) : (
+    <ul class="post-list">
+      {posts.map((post) => (
+        <li>
+          <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+          <a href={url(`${post.id}/`)}>{post.data.title}</a>
+        </li>
+      ))}
+    </ul>
+  )
+}

@@ -1,0 +1,33 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Tags from '../components/Tags.astro';
+import { getPosts } from '../posts';
+import { formatDate, isoDate, url } from '../site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { id: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Base title={post.data.title} description={post.data.description} type="article">
+  <article>
+    <h1>{post.data.title}</h1>
+    <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+    <Tags tags={post.data.tags} />
+    <div class="post-body">
+      <Content />
+    </div>
+  </article>
+  <nav class="post-nav">
+    {newer ? <a href={url(`${newer.id}/`)}>← {newer.data.title}</a> : <span />}
+    {older ? <a href={url(`${older.id}/`)}>{older.data.title} →</a> : <span />}
+  </nav>
+</Base>
