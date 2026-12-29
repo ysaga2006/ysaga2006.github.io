@@ -39,7 +39,7 @@ draft: false
 
 ```sh
 npm install     # 初回だけ
-npm run dev     # http://localhost:4321/yutos-blog/ で確認できる
+npm run dev     # http://localhost:4321/ で確認できる
 ```
 
 ## フォルダ
