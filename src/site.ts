@@ -1,4 +1,5 @@
-export const SITE_TITLE = 'yutos-blog';
+// 画面には出さず、トップページのタブ、SNS での共有、RSS で使う名前
+export const SITE_TITLE = '日記';
 export const SITE_DESCRIPTION = 'Yutos の日記';
 
 // base（/yutos-blog/）を付けたサイト内のリンクを作る

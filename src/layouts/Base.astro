@@ -9,7 +9,8 @@ interface Props {
 }
 
 const { title, description = SITE_DESCRIPTION, type = 'website' } = Astro.props;
-const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
+const pageTitle = title ?? SITE_TITLE;
+const isHome = Astro.url.pathname === url();
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -30,9 +31,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:card" content="summary" />
   </head>
   <body>
-    <header class="site-header">
-      <a href={url()} class="site-title">{SITE_TITLE}</a>
-    </header>
+    {
+      !isHome && (
+        <header class="site-header">
+          <a href={url()}>← 一覧</a>
+        </header>
+      )
+    }
     <main>
       <slot />
     </main>
