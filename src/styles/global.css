@@ -51,17 +51,6 @@ a {
   text-decoration: none;
 }
 
-.site-header nav {
-  display: flex;
-  gap: 1rem;
-  font-size: 0.9rem;
-}
-
-.site-header nav a {
-  color: var(--muted);
-  text-decoration: none;
-}
-
 h1 {
   font-size: 1.5rem;
   line-height: 1.4;

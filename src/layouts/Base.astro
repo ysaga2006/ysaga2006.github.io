@@ -32,10 +32,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <body>
     <header class="site-header">
       <a href={url()} class="site-title">{SITE_TITLE}</a>
-      <nav>
-        <a href={url('tags/')}>タグ</a>
-        <a href={url('rss.xml')}>RSS</a>
-      </nav>
     </header>
     <main>
       <slot />
