@@ -1,0 +1,21 @@
+---
+import { url } from '../site';
+
+interface Props {
+  tags: string[];
+}
+
+const { tags } = Astro.props;
+---
+
+{
+  tags.length > 0 && (
+    <ul class="tags">
+      {tags.map((tag) => (
+        <li>
+          <a href={url(`tags/${encodeURIComponent(tag)}/`)}>#{tag}</a>
+        </li>
+      ))}
+    </ul>
+  )
+}

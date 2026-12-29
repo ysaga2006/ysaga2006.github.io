@@ -1,38 +1,55 @@
 # yutos-blog
 
-Markdown で書いた日記を、`build.py` で HTML にして GitHub Pages で公開するブログです。
+Markdown で書いた日記を [Astro](https://astro.build/) でサイトにして、GitHub Pages で公開するブログです。
+`main` に push すると GitHub Actions が自動で build して公開するので、手元での build は要りません。
 
-## 記事を書いて公開する流れ
+## 記事を書く
 
-1. `posts/` に md ファイルを作る（ファイル名がそのまま URL になるので、`2026-12-30-osoji.md` のように半角英数字にする）
-2. 先頭に front matter を書き、その下に本文を書く
+`posts/` に md ファイルを1つ足すだけです。iPhone の GitHub アプリやブラウザから足しても公開されます。
 
-   ```markdown
-   ---
-   title: 大掃除をした
-   date: 2026-12-30
-   tags: [日常]
-   ---
+- ファイル名がそのまま URL になるので、`2026-12-30-osoji.md` のように半角英数字にする
+- 先頭に front matter を書き、その下に本文を書く
 
-   ## 見出しは ## から
+```markdown
+---
+title: 大掃除をした
+date: 2026-12-30
+tags: [日常]
+description: 一覧や SNS で表示される説明（省略可）
+draft: false
+---
 
-   本文。
-   ```
+## 見出しは ## から
 
-   - `title` と `date` は必須、`tags` は省略できる
-   - h1 はタイトルに使うので、本文の見出しは `##` から始める
+本文。
+```
 
-3. `python build.py` で `docs/` を作り直す
-4. `open docs/index.html` で手元で確認する
-5. `git add posts docs` → `git commit -m "…"` → `git push`
+- `title` と `date` は必須。`tags`、`description`、`draft` は省略できる
+- `draft: true` にすると公開されない（下書き）
+- h1 はタイトルに使うので、本文の見出しは `##` から始める
+
+## できるページ
+
+- `/`：記事一覧（新しい順）
+- `/<ファイル名>/`：記事ページ（前後の記事へのリンク付き）
+- `/tags/` と `/tags/<タグ>/`：タグの一覧とタグごとの記事一覧
+- `/rss.xml`：RSS
+
+## 手元で見たいとき（任意）
+
+```sh
+npm install     # 初回だけ
+npm run dev     # http://localhost:4321/yutos-blog/ で確認できる
+```
 
 ## フォルダ
 
 - `posts/`：記事の原本（md）
-- `static/`：CSS など、そのまま公開するファイル。build のたびに `docs/` にコピーされる
-- `docs/`：build.py が作る公開用の HTML。手で編集しない（次の build で消える）
+- `src/`：見た目と仕組み（レイアウト、ページ、CSS）
+- `src/site.ts`：サイト名と説明
+- `astro.config.mjs`：サイトのアドレス。自分のドメインに移るときはここの `site` と `base` を書き換える
+- `.github/workflows/deploy.yml`：push のたびに build して公開する設定
 
 ## 初回だけ
 
-- `python3 -m venv .venv` → `source .venv/bin/activate` → `pip install -r requirements.txt`
-- GitHub の Settings → Pages で、公開元を `main` ブランチの `/docs` にする
+GitHub の Settings → Pages で、Source を「GitHub Actions」にする。
